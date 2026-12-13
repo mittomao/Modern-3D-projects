@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-serif-editorial: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-porcelain: #EDEAE4;
+  --color-alabaster: #F5F2EB;
+  --color-obsidian: #0C0C0E;
+  --color-crimson: #6B0F1A;
+  --color-lays-gold: #FFD200;
+  --color-lays-red: #D61F26;
+}
+
+@layer base {
+  html {
+    /* Lenis manages smooth scrolling; native smooth scroll must be off */
+    scroll-behavior: auto;
+    font-family: var(--font-sans);
+    background-color: #0C0C0E;
+    color: #F5F2EB;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+/* Subtle editorial film grain */
+.editorial-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Hide scrollbars on horizontal strips while keeping accessibility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
