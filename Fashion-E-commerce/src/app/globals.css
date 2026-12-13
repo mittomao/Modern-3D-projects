@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-cream: #F6F5F1;
+  --color-cream-dark: #ECEAE3;
+  --color-charcoal: #181818;
+  --color-muted: #6E6A63;
+  --color-stone-border: #E5E2DC;
+  --color-earth: #8C8275;
+}
+
+@layer base {
+  html {
+    background-color: #F6F5F1;
+    color: #181818;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@keyframes vela-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.vela-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #EFECE6;
+}
+
+.vela-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(246, 245, 241, 0) 0%,
+    rgba(250, 249, 246, 0.72) 50%,
+    rgba(246, 245, 241, 0) 100%
+  );
+  animation: vela-shimmer 1.85s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vela-shimmer::after {
+    animation: none;
+  }
+}
+
+.garment-cutout {
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(24, 24, 24, 0.08));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
